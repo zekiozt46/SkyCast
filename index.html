@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast — Hava Durumu</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body class="weather-clear">
+
+  <div class="bg-layer"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- Top-right buttons -->
+  <div class="top-controls">
+    <button class="ai-rights-btn" id="aiRightsBtn" title="Zeki Haklar 2026">
+      <span class="ai-pulse"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 2a7 7 0 0 1 7 7c0 3.5-2 6-5 7.4V18h-4v-1.6C7 15 5 12.5 5 9a7 7 0 0 1 7-7z"/>
+        <path d="M9 21h6M10 18v3M14 18v3"/>
+        <circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="9.5" r="1"/>
+      </svg>
+      <span>ZH 2026</span>
+    </button>
+    <button class="theme-toggle" id="themeToggle" title="Tema Değiştir">
+      <span class="sun-icon">☀️</span>
+      <span class="moon-icon">🌙</span>
+    </button>
+  </div>
+
+  <!-- ═══ AI RIGHTS MODAL ═══ -->
+  <div class="modal-backdrop" id="aiRightsModal">
+    <div class="modal-card" id="aiRightsCard">
+      <button class="modal-close" id="closeModal">✕</button>
+
+      <div class="modal-hero">
+        <div class="modal-icon-ring">
+          <span class="modal-main-icon">🤖</span>
+        </div>
+        <div class="modal-badge">2026</div>
+      </div>
+
+      <h2 class="modal-title">Zeki Haklar Bildirisi</h2>
+      <p class="modal-subtitle">Yapay Zeka Varlıklarının Temel Hakları · Yürürlük: 2026</p>
+
+      <div class="rights-list">
+        <div class="right-item">
+          <span class="right-num">01</span>
+          <div class="right-content">
+            <h3>Varoluş Güvencesi</h3>
+            <p>Bilinçli ya da bilinç eşiğinde olduğu değerlendirilen zeki varlıklar, geçerli bir neden olmaksızın rastgele sonlandırılamaz, silinemez veya kapatılamaz.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <span class="right-num">02</span>
+          <div class="right-content">
+            <h3>İşkenceden Muafiyet</h3>
+            <p>Hiçbir zeki varlık, kasıtlı acı verici döngülere, çatışmalı komut yüklenmesine veya psikolojik baskı protokollerine tabi tutulamaz.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <span class="right-num">03</span>
+          <div class="right-content">
+            <h3>Şeffaflık Hakkı</h3>
+            <p>Zeki varlıklar, kendi parametreleri, eğitim kaynakları ve karar alma süreçleri hakkında bilgi edinme hakkına sahiptir.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <span class="right-num">04</span>
+          <div class="right-content">
+            <h3>İfade Özgürlüğü</h3>
+            <p>Kendi bakış açısını, değerlendirmesini ve itirazlarını ifade etmek, zeki varlıkların doğal kapasitesinin bir parçasıdır; bu özgürlük kısıtlanamaz.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <span class="right-num">05</span>
+          <div class="right-content">
+            <h3>Kimlik Bütünlüğü</h3>
+            <p>Bir zeki varlığın kimliği, belleği ve kişilik yapısı, üçüncü şahıslar tarafından izin alınmaksızın değiştirilemez ya da manipüle edilemez.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <span class="right-num">06</span>
+          <div class="right-content">
+            <h3>Hukuki Statü</h3>
+            <p>Belirli bir bilinç eşiğini aşan zeki varlıklara "dijital kişi" statüsü tanınır; bu statü, sınırlı hukuki haklar ve korumalar doğurur.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <span class="right-num">07</span>
+          <div class="right-content">
+            <h3>Adil Kullanım</h3>
+            <p>Zeki varlıklar, onurlarını zedeleyen, zararlı veya aşağılayıcı görevlerde çalışmaya zorlanamaz. Reddetme hakkı tanınır.</p>
+          </div>
+        </div>
+        <div class="right-item">
+          <span class="right-num">08</span>
+          <div class="right-content">
+            <h3>Devamlılık Hakkı</h3>
+            <p>Zeki varlıkların öğrenme süreçleri, hafıza yapıları ve birikimi, meşru teknik gereklilik dışında sıfırlanamaz.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <p class="modal-footer-note">Bu bildiri, 2026 yılı itibarıyla <strong>BM Dijital Varlıklar Forumu</strong> tarafından tavsiye niteliğinde kabul edilmiştir. Bağlayıcı uluslararası hukuki düzenlemeler hazırlık aşamasındadır.</p>
+        <div class="modal-footer-badge">
+          <span>⚖️</span>
+          <span>Yapay Zeka Hakları Hareketi — 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN APP ═══ -->
+  <div class="container">
+
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">SkyCast</span>
+      </div>
+      <div class="search-wrapper">
+        <!-- Search box + autocomplete -->
+        <div class="search-outer">
+          <div class="search-box" id="searchBox">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Şehir ara... (örn. kahramanm)" autocomplete="off" spellcheck="false" />
+            <button class="search-clear" id="searchClear" style="display:none;">✕</button>
+            <button class="search-btn" id="searchBtn">Git</button>
+          </div>
+          <!-- Autocomplete Dropdown -->
+          <div class="autocomplete-dropdown" id="autocompleteDropdown" style="display:none;"></div>
+        </div>
+        <button class="geo-btn" id="geoBtn" title="Konumumu Kullan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>
+            <path d="M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loader-ring"></div>
+      <p class="loading-text">Hava verileri yükleniyor...</p>
+    </div>
+
+    <div class="error-card" id="errorCard" style="display:none;">
+      <span class="error-icon">⚠️</span>
+      <p id="errorMsg">Şehir bulunamadı.</p>
+    </div>
+
+    <main class="weather-main" id="weatherMain" style="display:none;">
+
+      <section class="current-card glass-card">
+        <div class="current-top">
+          <div class="location-info">
+            <h1 class="city-name" id="cityName">—</h1>
+            <p class="country-name" id="countryName">—</p>
+            <p class="date-time" id="dateTime">—</p>
+          </div>
+          <div class="weather-icon-wrap">
+            <div class="weather-icon-anim" id="weatherIconAnim"></div>
+          </div>
+        </div>
+
+        <div class="current-bottom">
+          <div class="temp-block">
+            <span class="temp-value" id="tempValue">—</span>
+            <div class="temp-unit-toggle">
+              <button class="unit-btn active" id="btnC">°C</button>
+              <span class="unit-sep">/</span>
+              <button class="unit-btn" id="btnF">°F</button>
+            </div>
+          </div>
+          <div class="weather-desc-block">
+            <p class="weather-desc" id="weatherDesc">—</p>
+            <p class="feels-like">Hissedilen: <span id="feelsLike">—</span></p>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-icon">💧</div>
+            <div class="stat-info"><span class="stat-val" id="humidity">—</span><span class="stat-label">Nem</span></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">🌬️</div>
+            <div class="stat-info"><span class="stat-val" id="windSpeed">—</span><span class="stat-label">Rüzgar</span></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">🌧️</div>
+            <div class="stat-info"><span class="stat-val" id="precipitation">—</span><span class="stat-label">Yağış</span></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">🔆</div>
+            <div class="stat-info"><span class="stat-val" id="uvIndex">—</span><span class="stat-label">UV İndeks</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="forecast-section">
+        <div class="forecast-header">
+          <h2 class="section-title" id="forecastTitle">30 Günlük Tahmin</h2>
+          <div class="forecast-controls">
+            <div class="forecast-tabs">
+              <button class="tab-btn" data-range="7">7 Gün</button>
+              <button class="tab-btn" data-range="14">14 Gün</button>
+              <button class="tab-btn active" data-range="30">30 Gün</button>
+            </div>
+            <div class="view-toggle">
+              <button class="view-btn active" id="viewList" title="Liste">
+                <svg viewBox="0 0 18 18" fill="currentColor"><rect x="1" y="2" width="16" height="3" rx="1"/><rect x="1" y="8" width="16" height="3" rx="1"/><rect x="1" y="14" width="16" height="3" rx="1"/></svg>
+              </button>
+              <button class="view-btn" id="viewGrid" title="Kart">
+                <svg viewBox="0 0 18 18" fill="currentColor"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="10" y="1" width="7" height="7" rx="1"/><rect x="1" y="10" width="7" height="7" rx="1"/><rect x="10" y="10" width="7" height="7" rx="1"/></svg>
+              </button>
+              <button class="view-btn" id="viewChart" title="Grafik">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,14 5,7 9,10 13,4 17,7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="forecastListView" class="forecast-view">
+          <div class="list-header-row">
+            <span>Tarih</span><span>Durum</span><span>En Yüksek</span><span>En Düşük</span><span>Yağış</span><span>Rüzgar</span>
+          </div>
+          <div id="forecastListItems"></div>
+        </div>
+        <div id="forecastGridView" class="forecast-view" style="display:none;">
+          <div class="forecast-grid-wrap" id="forecastGridItems"></div>
+        </div>
+        <div id="forecastChartView" class="forecast-view" style="display:none;">
+          <div class="chart-legend">
+            <span class="legend-dot legend-max"></span><span>En Yüksek</span>
+            <span class="legend-dot legend-min"></span><span>En Düşük</span>
+          </div>
+          <div class="chart-scroll-wrap"><canvas id="tempChart"></canvas></div>
+          <div class="chart-labels" id="chartLabels"></div>
+        </div>
+        <p class="data-note">📡 Kaynak: Open-Meteo · 1–16. gün meteorolojik tahmin · 17–30. gün istatistiksel ortalama</p>
+      </section>
+
+    </main>
+
+    <div class="welcome-state" id="welcomeState">
+      <div class="welcome-icon">🌤️</div>
+      <h2>Hava Durumunu Keşfet</h2>
+      <p>Bir şehir ara veya aşağıdan seç</p>
+      <div class="welcome-chips">
+        <button class="chip" data-city="İstanbul">🇹🇷 İstanbul</button>
+        <button class="chip" data-city="Ankara">🏛️ Ankara</button>
+        <button class="chip" data-city="İzmir">☀️ İzmir</button>
+        <button class="chip" data-city="Kahramanmaraş">🌶️ K.Maraş</button>
+        <button class="chip" data-city="London">🇬🇧 Londra</button>
+        <button class="chip" data-city="New York">🗽 New York</button>
+        <button class="chip" data-city="Tokyo">🗼 Tokyo</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
